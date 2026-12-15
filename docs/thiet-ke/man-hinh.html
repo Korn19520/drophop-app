@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>DropHop – Bento v4</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF6EE;--bg2:#F3EBDD;--ink:#1E1B16;--ink2:#5D554A;--ink3:#8C8376;--line:#E8DECD;--box:#1E1B16;
+--video:#F4876A;--amthanh:#F7C948;--anh:#7CC576;--phude:#F2EDE3;--tailieu:#E7CFA2;--filenen:#E0607E;--bocai:#E9A04B;--khac:#A78BDA;
+--c-ngay:#2457C5;--c-ngay-bg:#E4ECFB;--c-nguon:#AD5208;--c-nguon-bg:#FCE8D4;--c-ten:#17703E;--c-ten-bg:#DCF1E3;--c-loai:#6A3FC4;--c-loai-bg:#ECE4FB;--c-cua:#B02A5B;--c-cua-bg:#FADFE9}
+*{box-sizing:border-box}
+body{margin:0;background:#E6DCCB;font-family:Nunito,sans-serif;color:var(--ink);padding:28px}
+.mono{font-family:"JetBrains Mono",monospace}
+.win{position:relative;width:1120px;height:820px;background:var(--bg);border-radius:14px;box-shadow:0 22px 60px rgba(60,40,10,.25),0 0 0 1px rgba(0,0,0,.1);display:flex;flex-direction:column;overflow:hidden}
+.titlebar{height:36px;display:flex;align-items:center;gap:8px;padding-left:14px;font-size:12px;color:var(--ink2);font-weight:700}
+.titlebar .ctl{margin-left:auto;display:flex}.titlebar .ctl span{width:46px;text-align:center}
+.top{display:flex;align-items:center;gap:12px;padding:6px 22px 14px}
+.brand{font-size:24px;font-weight:900;letter-spacing:-.02em}
+/* nhóm chạy nền */
+.run{display:flex;align-items:center;height:44px;border:2px solid #9FD6AE;background:#E9F6EC;border-radius:22px;padding:0 6px 0 8px;gap:10px}
+.sw{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:900;white-space:nowrap}
+.sw i{width:44px;height:26px;border-radius:13px;background:#1E9A4B;position:relative;flex-shrink:0}
+.sw i:after{content:"";position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.sw.off i{background:#D8CCB6}.sw.off i:after{right:auto;left:3px}
+.run .stat{font-size:12.5px;font-weight:800;color:#2E5E3C;border-left:2px solid #BFE0C8;padding-left:10px;white-space:nowrap}
+.ibtn{width:44px;height:44px;border-radius:22px;border:2px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.ibtn.on{border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
+.btn{white-space:nowrap;height:38px;padding:0 15px;border-radius:19px;border:2px solid var(--line);background:#fff;font:inherit;font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.btn.pri{background:var(--ink);color:#FFF6E6;border-color:var(--ink)}
+.btn.sm{height:32px;padding:0 12px;font-size:12.5px}
+/* nhãn ⓘ */
+.info{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px 0 5px;border-radius:11px;background:var(--bg2);color:var(--ink2);font-size:11.5px;font-weight:800;white-space:nowrap;position:relative}
+.info.dark{background:#3A342B;color:#E8DFCF}
+.tip{position:absolute;z-index:5;top:30px;left:-6px;width:270px;background:var(--ink);color:#FFF6E6;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:600;line-height:1.45;white-space:normal;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.tip:before{content:"";position:absolute;top:-6px;left:18px;width:12px;height:12px;background:var(--ink);transform:rotate(45deg)}
+.tip b{color:#F5A524}
+.body{flex:1;display:flex;min-height:0;border-top:2px solid var(--line)}
+aside{width:226px;background:var(--bg2);border-right:2px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+.cap{font-size:11.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);padding:0 6px 4px;display:flex;align-items:center;gap:6px}
+.door{display:flex;gap:11px;align-items:center;padding:9px;border-radius:16px;border:2px solid transparent}
+.door.on{background:#fff;border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.mini{width:40px;height:40px;border-radius:11px;background:var(--box);padding:4px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;flex-shrink:0}
+.mini span{border-radius:4px}
+.door b{font-size:15.5px;display:block;font-weight:900}
+.tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;display:inline-block;margin-top:2px}
+.tag.md{background:#E6DCCA;color:var(--ink2)}.tag.rg{background:#FCE3CC;color:#9A4A0B}
+.add{height:44px;border:2px dashed #C9BBA2;border-radius:16px;display:flex;align-items:center;gap:8px;padding:0 13px;color:var(--ink2);font-weight:800;font-size:14px}
+.quick{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.qgrp{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.qgrp span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;font-size:12px;font-weight:800;color:var(--ink)}
+.qgrp span+span{border-left:2px solid var(--line)}
+main{flex:1;padding:16px 22px;display:grid;grid-template-columns:420px 1fr;gap:18px;min-height:0}
+.h{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.h h1{margin:0;font-size:26px;font-weight:900;letter-spacing:-.02em}
+.lid{display:flex;align-items:center;gap:8px;background:var(--box);color:#FFF6E6;border-radius:20px 20px 6px 6px;padding:8px 10px 8px 16px;font-weight:900;font-size:13px;margin-bottom:5px}
+.bento{background:var(--box);border-radius:6px 6px 22px 22px;padding:9px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,100px);gap:8px}
+.cell{border-radius:14px;padding:10px 11px;display:flex;flex-direction:column;justify-content:space-between;position:relative;color:var(--ink);--accent:#fff}
+.cell b{font-size:13.5px;font-weight:900;line-height:1.1}
+.cell .num{font-size:22px;font-weight:900;line-height:1}
+.cell.big{grid-column:span 2;grid-row:span 2;padding:14px}.cell.big .num{font-size:44px}
+.cell.wide{grid-column:span 2}
+.hop{position:absolute;right:10px;top:8px;background:#fff;color:var(--ink);font-weight:900;font-size:12px;border-radius:10px;padding:2px 8px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.drop{position:absolute;right:46px;top:-26px}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;display:flex;flex-direction:column;min-height:0}
+.sec{padding:14px 16px}
+.sec+.sec{border-top:2px dashed var(--line)}
+.lbl{font-size:12.5px;font-weight:900;color:var(--ink2);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.seg{display:inline-flex;background:var(--bg2);border-radius:14px;padding:3px}
+.seg span{padding:6px 13px;border-radius:11px;font-size:13px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.seg span.on{background:var(--ink);color:#FFF6E6}
+.pat{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:52px;padding:6px 8px;border:2px solid var(--ink);border-radius:16px;background:#fff}
+.tk{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 8px;border-radius:18px;font-size:13px;font-weight:900}
+.tk .x{opacity:.45}
+.sep{color:var(--ink3);font-weight:900;font-family:"JetBrains Mono"}
+.t-ngay{background:var(--c-ngay-bg);color:var(--c-ngay);--accent:var(--c-ngay)}.t-nguon{background:var(--c-nguon-bg);color:var(--c-nguon);--accent:var(--c-nguon)}.t-ten{background:var(--c-ten-bg);color:var(--c-ten);--accent:var(--c-ten)}.t-loai{background:var(--c-loai-bg);color:var(--c-loai);--accent:var(--c-loai)}.t-cua{background:var(--c-cua-bg);color:var(--c-cua);--accent:var(--c-cua)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 8px;border-radius:15px;border:2px dashed;font-size:12.5px;font-weight:800;background:#fff}
+.opts{display:flex;gap:18px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.sw2{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:800;white-space:nowrap}
+.sw2 i{width:40px;height:24px;border-radius:12px;background:var(--ink);position:relative;flex-shrink:0}
+.sw2 i:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#F5A524}
+.sw2.off i{background:#D8CCB6}.sw2.off i:after{right:auto;left:3px;background:#fff}
+.pv{display:flex;flex-direction:column;gap:6px}
+.pvr{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:7px 10px;border-radius:13px;background:var(--bg);border:2px solid var(--line)}
+.dish{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;--accent:#fff}
+.old{font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.new{font-size:12px;line-height:1.45;word-break:break-all}
+.new u{text-decoration:none;border-bottom:3px solid}
+.savebar{margin-top:auto;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;background:#FFF3E3;border-top:2px solid #F3D3AE;border-radius:0 0 16px 16px}
+.savebar .d{font-size:13px;font-weight:900;color:#9A4A0B;display:flex;align-items:center;gap:7px}
+.savebar .d i{width:9px;height:9px;border-radius:50%;background:#EE7B1F}
+/* popover cài đặt chung */
+.pop{display:none;position:absolute;z-index:9;right:22px;top:96px;width:360px;background:#fff;border:2px solid var(--ink);border-radius:18px;box-shadow:0 4px 0 var(--ink),0 18px 40px rgba(0,0,0,.2)}
+.pop:before{content:"";position:absolute;top:-9px;right:16px;width:14px;height:14px;background:#fff;border-left:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
+.pop h3{margin:0;padding:14px 16px 10px;font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px}
+.pi{padding:11px 16px;border-top:2px dashed var(--line);display:flex;flex-direction:column;gap:7px}
+.pi .t{font-size:12px;font-weight:900;color:var(--ink3);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.pth{font-size:11.5px;background:var(--bg2);border-radius:9px;padding:7px 9px;word-break:break-all}
+.lnks{display:flex;gap:6px}
+/* ===== CHẾ ĐỘ TỐI ===== */
+body.dark{background:#0C0A08;--bg:#17140F;--bg2:#1F1B15;--ink:#F3EBDD;--ink2:#C7BCA9;--ink3:#968B7B;--line:#363027;--box:#0B0907;
+--video:#E98265;--amthanh:#E9BE45;--anh:#74B96E;--phude:#D9D2C4;--tailieu:#D8C196;--filenen:#D45C78;--bocai:#DB9748;--khac:#9D84CF;
+--c-ngay:#93B4F6;--c-ngay-bg:#1C2A47;--c-nguon:#F2A86C;--c-nguon-bg:#3A2716;--c-ten:#7FD4A2;--c-ten-bg:#173325;--c-loai:#BCA6F3;--c-loai-bg:#2A2045;--c-cua:#F291B6;--c-cua-bg:#3B1B29}
+body.dark .win{box-shadow:0 22px 60px rgba(0,0,0,.6),0 0 0 1px #2C271F}
+body.dark .run{background:#13281A;border-color:#2C6640}
+body.dark .run .stat{color:#9FDDB4;border-color:#2C6640}
+body.dark .sw{color:#BFF0CF}
+body.dark .ibtn,body.dark .btn,body.dark .qgrp,body.dark .chip,body.dark .pat,body.dark .door.on{background:#26211A}
+body.dark .ibtn.on,body.dark .door.on,body.dark .pat{border-color:#F3EBDD}
+body.dark .door.on{box-shadow:0 3px 0 #F3EBDD}
+body.dark .btn.pri{background:#F5A524;border-color:#F5A524;color:#1E1B16}
+body.dark .seg span.on{background:#F3EBDD;color:#17140F}
+body.dark .tag.md{background:#332D24;color:var(--ink2)}body.dark .tag.rg{background:#3D2A14;color:#F2B56A}
+body.dark .card{background:#211D17}
+body.dark .pvr{background:#191510}
+body.dark .lid,body.dark .bento{box-shadow:0 0 0 2px #3A332A}
+body.dark .lid{color:#F3EBDD}
+body.dark .mini{box-shadow:0 0 0 1.5px #3A332A}
+body.dark .cell{color:#1E1B16}
+body.dark .info{background:#2B261E}
+body.dark .info.dark{background:#2B261E;color:#E8DFCF}
+body.dark .tip{background:#F3EBDD;color:#1E1B16}body.dark .tip:before{background:#F3EBDD}body.dark .tip b{color:#B2560C}
+body.dark .savebar{background:#2E2110;border-color:#5A3E17}body.dark .savebar .d{color:#F2B56A}
+body.dark .sw2 i{background:#F3EBDD}body.dark .sw2.off i{background:#4A4237}
+body.dark .pop{background:#26211A;border-color:#F3EBDD;box-shadow:0 4px 0 #F3EBDD,0 18px 40px rgba(0,0,0,.5)}
+body.dark .pop:before{background:#26211A;border-color:#F3EBDD}
+body.dark .pth{background:#1A1712}
+body.dark .add{border-color:#4A4237}
+body.dark .titlebar{color:var(--ink3)}
+body.dark .th-w{background:transparent!important;color:var(--ink2)!important}body.dark .th-d{background:#F3EBDD;color:#17140F}
+body.dark .btn[style*="9A3A2A"]{color:#F59A88!important}
+body.dark .hop{color:#1E1B16}
+body.showpop .pop{display:block}
+body.showpop .tip{display:none}
+</style></head><body>
+<div class="win">
+ <div class="titlebar"><svg width="16" height="16"><use href="#bento-nho"/></svg>DropHop<div class="ctl"><span>—</span><span>☐</span><span>✕</span></div></div>
+ <div class="top">
+  <svg width="44" height="44"><use href="#bento"/></svg>
+  <span class="brand">DropHop</span>
+  <span class="info"><svg width="14" height="14"><use href="#i-info"/></svg>Là gì?</span>
+  <div style="flex:1"></div>
+  <div class="run"><span class="sw"><i></i>Đang chạy</span><span class="stat">12 file hôm nay · 1 trùng</span></div>
+  <div class="ibtn" id="gear"><svg width="20" height="20"><use href="#i-gear"/></svg></div>
+ </div>
+ <div class="body">
+  <aside>
+   <div class="cap">Hộp <span class="info" style="letter-spacing:0;text-transform:none"><svg width="13" height="13"><use href="#i-info"/></svg>mỗi hộp là gì?</span></div>
+   <div class="door"><div class="mini"><span style="background:var(--video)"></span><span style="background:var(--anh)"></span><span style="background:var(--tailieu)"></span><span style="background:var(--amthanh)"></span></div><div><b>BMHH</b><span class="tag md">Công thức chung</span></div></div>
+   <div class="door on"><div class="mini"><span style="background:var(--video)"></span><span style="background:var(--phude)"></span><span style="background:var(--tailieu)"></span><span style="background:var(--anh)"></span></div><div><b>HHMT</b><span class="tag rg">Công thức riêng</span></div></div>
+   <div class="add"><svg width="17" height="17"><use href="#i-them"/></svg>Thêm hộp</div>
+   <div class="quick">
+    <div class="cap">Mở nhanh</div>
+    <div class="qgrp"><span><svg width="20" height="20"><use href="#i-thumuc"/></svg>Thư mục Kho</span><span><svg width="20" height="20"><use href="#i-nhatky"/></svg>Nhật ký</span></div>
+   </div>
+  </aside>
+  <main>
+   <section>
+    <div class="h"><h1>HHMT</h1><span class="info mono" style="font-weight:500"><svg width="13" height="13"><use href="#i-thumuc"/></svg>Kho\HHMT</span><div style="flex:1"></div>
+     <button class="btn sm"><svg width="15" height="15"><use href="#i-thumuc"/></svg>Mở hộp</button>
+     <button class="btn sm" style="color:#9A3A2A"><svg width="15" height="15"><use href="#i-bo"/></svg>Bỏ hộp</button></div>
+    <div class="lid">8 ngăn · hôm nay
+     <span class="info dark"><svg width="13" height="13"><use href="#i-info"/></svg>cách đọc
+      <span class="tip">Số trên mỗi ngăn là <b>số file đã xếp hôm nay</b>. Ngăn có nhãn “+1” vừa nhận file. <b>Bấm một ngăn</b> để mở đúng thư mục đó trong File Explorer.</span></span></div>
+    <div class="bento">
+     <div class="cell big" style="background:var(--video)">
+      <svg class="drop" width="30" height="36" viewBox="0 0 30 36"><rect x="5" y="2" width="20" height="25" rx="4" fill="#F5A524" stroke="#1E1B16" stroke-width="2.5" transform="rotate(12 15 15)"/></svg>
+      <span class="hop">+1</span>
+      <svg width="34" height="34"><use href="#i-video"/></svg>
+      <div><div class="num">24</div><b>Video</b></div>
+     </div>
+     <div class="cell" style="background:var(--anh)"><svg width="22" height="22"><use href="#i-anh"/></svg><div><div class="num">9</div><b>Ảnh</b></div></div>
+     <div class="cell" style="background:var(--phude);--accent:#1E1B16"><svg width="22" height="22"><use href="#i-phude"/></svg><div><div class="num">6</div><b>Phụ đề</b></div></div>
+     <div class="cell" style="background:var(--tailieu)"><svg width="22" height="22"><use href="#i-tailieu"/></svg><div><div class="num">4</div><b>Tài liệu</b></div></div>
+     <div class="cell" style="background:var(--amthanh)"><svg width="22" height="22"><use href="#i-amthanh"/></svg><div><div class="num">2</div><b>Âm thanh</b></div></div>
+     <div class="cell" style="background:var(--filenen)"><svg width="22" height="22"><use href="#i-filenen"/></svg><div><div class="num">1</div><b>File nén</b></div></div>
+     <div class="cell" style="background:var(--bocai)"><svg width="22" height="22"><use href="#i-bocai"/></svg><div><div class="num">0</div><b>Bộ cài</b></div></div>
+     <div class="cell wide" style="background:var(--khac)"><svg width="22" height="22"><use href="#i-khac"/></svg><div><div class="num">0</div><b>Khác</b></div></div>
+    </div>
+   </section>
+   <section class="card">
+    <div class="sec">
+     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px"><span class="lbl" style="margin:0;white-space:nowrap">Công thức đặt tên</span><div class="seg"><span>Chung</span><span class="on">Riêng cho hộp này</span></div></div>
+     <div class="pat">
+      <span class="tk t-cua"><svg width="18" height="18"><use href="#i-cua"/></svg>tên hộp<span class="x">×</span></span><span class="sep">_</span>
+      <span class="tk t-ten"><svg width="18" height="18"><use href="#i-ten"/></svg>tên gốc<span class="x">×</span></span><span class="sep">_</span>
+      <span class="tk t-ngay"><svg width="18" height="18"><use href="#i-ngay"/></svg>ngày tải<span class="x">×</span></span>
+     </div>
+     <div class="chips"><span style="font-size:12px;color:var(--ink2);font-weight:800">Thêm:</span>
+      <span class="chip t-ngay" style="border-color:currentColor"><svg width="15" height="15"><use href="#i-ngay"/></svg>ngày tải</span>
+      <span class="chip t-nguon" style="border-color:currentColor"><svg width="15" height="15"><use href="#i-nguon"/></svg>nguồn tải</span>
+      <span class="chip t-loai" style="border-color:currentColor"><svg width="15" height="15"><use href="#i-loai"/></svg>loại file</span></div>
+     <div class="opts">
+      <div style="display:flex;align-items:center;gap:8px"><span class="lbl" style="margin:0">Tên gốc tối đa</span><div class="seg"><span>25</span><span class="on">40</span><span>60</span></div></div>
+      <span class="sw2 off"><i></i>Chia theo tháng</span>
+     </div>
+    </div>
+    <div class="sec">
+     <span class="lbl">Thử món <span class="info"><svg width="13" height="13"><use href="#i-info"/></svg>file mẫu</span></span>
+     <div class="pv">
+      <div class="pvr"><div class="dish" style="background:var(--video)"><svg width="17" height="17"><use href="#i-video"/></svg></div><div><div class="old">Tập 12 - Hiệp sĩ mặt trăng (Thuyết minh) bản đẹp.mp4</div><div class="new mono"><u style="color:var(--c-cua)">hhmt</u>_<u style="color:var(--c-ten)">tap-12-hiep-si-mat-trang-thuyet-minh-ban</u>_<u style="color:var(--c-ngay)">2026-12-05</u>.mp4</div></div></div>
+      <div class="pvr"><div class="dish" style="background:var(--tailieu)"><svg width="17" height="17"><use href="#i-tailieu"/></svg></div><div><div class="old">Bảng kế hoạch nội dung tháng 12 - FINAL (1).xlsx</div><div class="new mono"><u style="color:var(--c-cua)">hhmt</u>_<u style="color:var(--c-ten)">bang-ke-hoach-noi-dung-thang-12-final</u>_<u style="color:var(--c-ngay)">2026-12-05</u>.xlsx</div></div></div>
+      <div class="pvr"><div class="dish" style="background:var(--video)"><svg width="17" height="17"><use href="#i-video"/></svg></div><div><div class="old">1733389512345.mp4 · tên toàn mã</div><div class="new mono"><u style="color:var(--c-cua)">hhmt</u>_<u style="color:var(--c-ten)">video-01</u>_<u style="color:var(--c-ngay)">2026-12-05</u>.mp4</div></div></div>
+     </div>
+    </div>
+    <div class="savebar"><span class="d"><i></i>Công thức HHMT chưa lưu</span><div style="flex:1"></div><button class="btn sm">Hủy</button><button class="btn sm pri">Lưu</button></div>
+   </section>
+  </main>
+ </div>
+ <div class="pop">
+  <h3><svg width="18" height="18"><use href="#i-gear"/></svg>Cài đặt chung</h3>
+  <div class="pi"><span class="sw2"><i></i>Tự chạy khi mở máy</span></div>
+  <div class="pi"><span class="t">Giao diện</span><div class="seg"><span class="th-l">Sáng</span><span class="th-d">Tối</span><span class="th-w on">Theo Windows</span></div></div>
+  <div class="pi"><span class="t"><svg width="14" height="14"><use href="#i-thumuc"/></svg>Thư mục Kho</span><div class="pth mono">C:\Users\Admin\Downloads\Kho</div><div class="lnks"><button class="btn sm">Đổi…</button></div></div>
+  <div class="pi"><span class="t"><svg width="14" height="14"><use href="#i-dongbo"/></svg>File công thức <span class="info" style="text-transform:none;letter-spacing:0"><svg width="12" height="12"><use href="#i-info"/></svg>dùng chung 2 máy</span></span><div class="pth mono">%APPDATA%\DropHop\quy-tac.json</div><div class="lnks"><button class="btn sm">Đổi chỗ…</button><button class="btn sm"><svg width="14" height="14"><use href="#i-xuat"/></svg>Xuất</button><button class="btn sm"><svg width="14" height="14"><use href="#i-nhap"/></svg>Nhập</button></div></div>
+ </div>
+</div>
+<script src="icons.js"></script>
+<script>const h=location.hash;if(h.includes('dark'))document.body.classList.add('dark');if(h.includes('pop')){document.body.classList.add('showpop');document.getElementById('gear').classList.add('on')}</script>
+</body></html>

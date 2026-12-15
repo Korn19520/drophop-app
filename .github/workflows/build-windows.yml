@@ -1,0 +1,33 @@
+# Build bộ cài Windows (NSIS) trên máy ảo Windows của GitHub.
+# Tải bộ cài: trang Actions → lần chạy → mục Artifacts → "DropHop-Setup".
+name: Build bộ cài Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/**"]
+    paths-ignore: ["**.md", "docs/**"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Gồm typecheck, test (cả test/kho.test.ts chỉ chạy trên Windows), icon, build, đóng gói.
+      - run: npm run dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DropHop-Setup
+          path: release/DropHop Setup *.exe
+          if-no-files-found: error
+          retention-days: 14

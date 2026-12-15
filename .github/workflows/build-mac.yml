@@ -1,0 +1,35 @@
+# Build bộ cài Mac (.dmg universal: chip Apple lẫn Intel) trên máy ảo macOS của GitHub.
+# Chỉ chạy khi bấm tay (Actions → "Build bộ cài Mac" → Run workflow), vì phút macOS tính x10 với repo private.
+# Ngoại lệ: tự chạy một lần khi chính file này thay đổi, để kiểm workflow.
+# Tải bộ cài: trang Actions → lần chạy → mục Artifacts → "DropHop-Mac".
+name: Build bộ cài Mac
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/**"]
+    paths: [".github/workflows/build-mac.yml"]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Gồm typecheck, test, icon, build, đóng gói .dmg (ký ad-hoc, chưa có chứng chỉ Apple).
+      - run: npm run dist:mac
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DropHop-Mac
+          path: release/*.dmg
+          if-no-files-found: error
+          retention-days: 14
